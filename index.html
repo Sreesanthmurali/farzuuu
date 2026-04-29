@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Farzu!</title>
+    <meta name="description" content="A special birthday wish for Farzana Navas">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Sacramento&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" src="Amberlight-chosic.com_.mp3" loop preload="auto"></audio>
+
+    <!-- Flower confetti layer -->
+    <div id="confetti"></div>
+
+    <!-- Letter Modal -->
+    <div id="letterModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">A Letter For You</div>
+            <div class="modal-body">
+                <p>My Dearest Farzu,</p>
+                <p>Happy Birthday! I honestly don't know where to start, because words feel so small compared to what you mean to me.</p>
+                <p>You are the kind of person who makes the world softer just by being in it. Your laugh, your kindness, the way you care about people &mdash; it's rare, and it's beautiful.</p>
+                <p>Watching you chase your dreams in the medical field fills me with so much pride. You're going to heal so many lives, and you don't even realize you already do that every single day.</p>
+                <p>Thank you for being my person. My bestest best friend. The one who gets it without me having to say a word.</p>
+                <p>I hope this year gives you everything you deserve &mdash; which is, honestly, the entire world.</p>
+                <p>Keep shining, future doctor.</p>
+                <p class="modal-sign">&mdash; With all my love</p>
+            </div>
+            <button onclick="closeLetterModal()" class="modal-close-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- Image Lightbox -->
+    <div id="lightbox" class="lightbox-overlay" onclick="closeLightbox(event)">
+        <img id="lightboxImg" src="" alt="Memory">
+        <button class="lightbox-close" onclick="closeLightbox(event)">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+    </div>
+
+    <!-- ===== HERO ===== -->
+    <section id="hero" class="section hero">
+        <div class="hero-bg-glow"></div>
+        <div class="hero-content">
+            <div class="hero-photo-ring">
+                <div class="ring-glow"></div>
+                <img src="Screenshot 2026-04-29 213223.png" alt="Farzu" class="hero-photo">
+            </div>
+            <p class="hero-pre">a little something for</p>
+            <h1 class="hero-title">
+                <span class="name-shimmer">Farzana Navas</span>
+            </h1>
+            <p class="hero-sub">Happy Birthday, Farzu!</p>
+            <div class="hero-badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                <span>Future Doctor</span>
+            </div>
+            <div class="scroll-cue">
+                <span>scroll down</span>
+                <div class="scroll-line"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== LETTER ===== -->
+    <section id="message" class="section message-section">
+        <div class="container">
+            <div class="section-label">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+                <span>a letter for you</span>
+            </div>
+            <div class="glass-card letter-card">
+                <p>Hey Farzu,</p>
+                <p>Happy Birthday! You're not just a friend &mdash; you're family. The kind of person who makes everything better just by being there.</p>
+                <p>Watching you study medicine, staying up late, working so hard &mdash; it makes me so proud. You're going to be the most amazing doctor.</p>
+                <p>Here's to another year of laughter, late-night talks, and being each other's person. You deserve the world and more.</p>
+                <p class="letter-sign">&mdash; your bestest best friend</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GALLERY ===== -->
+    <section id="gallery" class="section gallery-section">
+        <div class="container">
+            <div class="section-label">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <span>memory lane</span>
+            </div>
+            <div class="gallery-masonry" id="galleryGrid"></div>
+        </div>
+    </section>
+
+    <!-- ===== GIFT BOX ===== -->
+    <section id="gift" class="section gift-section">
+        <div class="container">
+            <div class="section-label">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>
+                <span>a surprise for you</span>
+            </div>
+            <p class="hint-text">tap the gift to unwrap it!</p>
+            <div class="gift-box-wrapper">
+                <div class="gift-box" id="giftBox">
+                    <div class="gift-lid">
+                        <div class="gift-bow"><div class="bow-loop left"></div><div class="bow-loop right"></div><div class="bow-knot"></div></div>
+                        <div class="lid-box"></div>
+                    </div>
+                    <div class="gift-base"><div class="gift-ribbon vertical"></div><div class="gift-ribbon horizontal"></div></div>
+                    <div class="gift-surprise" id="giftSurprise">
+                        <div class="glass-card surprise-card">
+                            <p>You're not just my best friend &mdash; you're the best person I know. Never change, Farzu.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CAKE ===== -->
+    <section id="cake" class="section cake-section">
+        <div class="container">
+            <div class="section-label">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 22h20"/><path d="M3.77 13h16.46a1 1 0 01.99 1.12l-.8 6a1 1 0 01-.99.88H4.57a1 1 0 01-.99-.88l-.8-6a1 1 0 01.99-1.12z"/><path d="M12 2v4"/><path d="M7 7h10"/></svg>
+                <span>time to cut the cake!</span>
+            </div>
+            <div class="cake-scene">
+                <div class="cake-wrapper" id="cakeWrapper">
+                    <div class="cake">
+                        <div class="candles">
+                            <div class="candle"><div class="flame"></div></div>
+                            <div class="candle"><div class="flame"></div></div>
+                            <div class="candle"><div class="flame"></div></div>
+                            <div class="candle"><div class="flame"></div></div>
+                            <div class="candle"><div class="flame"></div></div>
+                        </div>
+                        <div class="cake-body">
+                            <div class="cake-top"><div class="cake-drip d1"></div><div class="cake-drip d2"></div><div class="cake-drip d3"></div><div class="cake-drip d4"></div><div class="cake-drip d5"></div></div>
+                            <div class="cake-middle"></div>
+                            <div class="cake-bottom"></div>
+                            <div class="cake-text">Farzu</div>
+                        </div>
+                        <div class="cake-plate"></div>
+                    </div>
+                    <div class="cake-slice" id="cakeSlice"><div class="slice-top"></div><div class="slice-side"></div><div class="slice-front"></div><div class="slice-cream-layer"></div></div>
+                    <div class="cut-line" id="cutLine"></div>
+                    <div class="knife-cursor" id="knifeCursor">&#9876;</div>
+                </div>
+                <div class="cake-instruction" id="cakeInstruction"><p>swipe down to cut!</p></div>
+                <div class="cake-celebration" id="cakeCelebration"><p class="celebration-text">Happy Birthday Farzu!</p><p class="celebration-sub">here's your slice!</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BOUQUET ===== -->
+    <section id="bouquet" class="section bouquet-section">
+        <div class="container">
+            <div class="section-label">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span>bouquets for you</span>
+            </div>
+            <p class="hint-text">tap a friend to reveal their bouquet for you</p>
+            <div class="friends-row">
+                <div class="friend-card" data-friend="sreesanth">
+                    <div class="friend-ring"><img src="sreesanth.jpg" alt="Sreesanth" class="friend-photo"></div>
+                    <span class="friend-name">Sreesanth</span>
+                </div>
+                <div class="friend-card" data-friend="adwaith">
+                    <div class="friend-ring"><img src="adwaith.jpg" alt="Adwaith" class="friend-photo"></div>
+                    <span class="friend-name">Adwaith</span>
+                </div>
+                <div class="friend-card" data-friend="sherin">
+                    <div class="friend-ring"><img src="sherin.jpg" alt="Sherin" class="friend-photo"></div>
+                    <span class="friend-name">Sherin</span>
+                </div>
+            </div>
+            <div id="bouquetReveal" class="bouquet-reveal"></div>
+
+        </div>
+    </section>
+
+    <!-- ===== ENVELOPE ===== -->
+    <section id="envelope" class="section envelope-section">
+        <div class="container">
+            <div class="section-label">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <span>one more thing...</span>
+            </div>
+            <p class="hint-text">tap the envelope to read a secret letter</p>
+            <div class="envelope-wrapper" onclick="openLetterModal()">
+                <div class="envelope-body">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-front"></div>
+                    <div class="envelope-seal">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="#FF6B8A" stroke="none"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FINAL ===== -->
+    <section id="final" class="section final-section">
+        <div class="container">
+            <h2 class="final-title">Happy Birthday<br><span class="name-shimmer name-final">Farzu!</span></h2>
+            <p class="final-sub">wishing you an epic year ahead, future doctor</p>
+            <div class="final-heart">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="#FF6B8A" stroke="none"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </div>
+            <div class="music-row">
+                <button id="musicToggle" class="pill-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    Play Music
+                </button>
+            </div>
+            <audio id="bgMusic" loop preload="auto"><source src="Amberlight-chosic.com_.mp3" type="audio/mpeg"></audio>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

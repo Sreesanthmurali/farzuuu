@@ -1,0 +1,451 @@
+:root {
+  --bg-color: #f7f6f1;
+  --text-color: #252525;
+  --accent-color: #e8a8a8;
+  --font-main: 'EB Garamond', serif;
+  --font-serif: 'Playfair Display', serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-main);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  width: 100%;
+}
+
+/* Home Screen */
+.home-container {
+  text-align: center;
+  max-width: 1200px;
+  width: 100%;
+  animation: fadeIn 1.2s ease-out;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-bouquet {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1 {
+  font-family: var(--font-serif);
+  font-size: 4.5rem;
+  font-weight: 500;
+  margin-bottom: 2rem;
+  letter-spacing: -0.02em;
+  text-transform: lowercase;
+  font-style: italic;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: #888;
+  margin-bottom: 4rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  width: 100%;
+  max-width: 320px;
+}
+
+.btn {
+  padding: 0.8rem 1.8rem;
+  font-family: var(--font-main);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
+  color: var(--text-color);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.btn:hover {
+  background: var(--text-color);
+  color: white;
+  border-color: var(--text-color);
+}
+
+.btn-primary {
+  background: var(--text-color);
+  color: white;
+  border-color: var(--text-color);
+}
+
+.btn-primary:hover {
+  background: #000;
+}
+
+footer {
+  margin-top: 5rem;
+  font-size: 0.85rem;
+  color: #999;
+}
+
+footer a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border 0.3s;
+}
+
+footer a:hover {
+  border-bottom-color: #999;
+}
+
+/* Bouquet Selection Screen */
+.selection-container {
+  width: 100%;
+  max-width: 900px;
+  animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.selection-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.selection-header p {
+  font-family: var(--font-main);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.selection-header h2 {
+  font-family: var(--font-serif);
+  font-size: 3.5rem;
+  font-weight: 700;
+  font-style: italic;
+  margin-bottom: 0.8rem;
+  letter-spacing: -0.01em;
+}
+
+.selection-header p {
+  font-family: var(--font-main);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.flower-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+
+.flower-card {
+  background: white;
+  padding: 2rem 1.5rem;
+  border-radius: 30px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.flower-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
+}
+
+.flower-card.selected {
+  border-color: #252525;
+  background: #fdfdfd;
+}
+
+.count-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: var(--text-color);
+  color: white;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 0.75rem;
+  font-weight: 600;
+  z-index: 2;
+  border: 2px solid white;
+}
+
+.selection-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.5rem 0 3rem 0;
+}
+
+.summary-item {
+  padding: 0.5rem 1.25rem;
+  border-radius: 100px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  font-family: var(--font-main);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  background: white;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+}
+
+.summary-item:hover {
+  background: var(--text-color);
+  color: white;
+  text-decoration: none;
+  opacity: 1;
+}
+
+.flower-icon {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 1.5rem;
+  z-index: 1;
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.flower-card:hover .flower-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.flower-name {
+  font-family: var(--font-main);
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+  z-index: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.flower-meaning {
+  font-family: var(--font-main);
+  font-size: 0.75rem;
+  color: #888;
+  z-index: 1;
+}
+
+.selection-footer {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 2rem;
+  width: 100%;
+}
+
+/* Bouquet Result Screen */
+.bouquet-result {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  height: 550px;
+  background: linear-gradient(to bottom, #ffffff, #fff9f9);
+  border-radius: 40px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: visible;
+  /* Allow flowers to poke out slightly */
+  margin-top: 2rem;
+  padding-bottom: 40px;
+}
+
+.vase {
+  width: 80px;
+  height: 120px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 5px 5px 30px 30px;
+  position: relative;
+  z-index: 5;
+  box-shadow:
+    inset 0 0 15px rgba(255, 255, 255, 0.5),
+    0 10px 20px rgba(0, 0, 0, 0.05);
+  transform: translateY(20px);
+}
+
+.vase::after {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: 10px;
+  right: 10px;
+  bottom: 15px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  border-radius: 0 0 20px 20px;
+}
+
+.bouquet-card {
+  margin-top: 3rem;
+  background: white;
+  padding: 1.5rem 2rem;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  font-family: var(--font-main);
+  font-size: 1rem;
+  line-height: 1.5;
+  max-width: 90%;
+  text-align: center;
+  z-index: 10;
+  position: relative;
+  animation: slideUp 1s ease-out 0.5s both;
+  color: var(--text-color);
+}
+
+.garden-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2.5rem;
+  margin-bottom: 5rem;
+  padding: 0 1rem;
+}
+
+.garden-card {
+  background: white;
+  border-radius: 24px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+.garden-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.08);
+  border-color: var(--accent-color);
+}
+
+.garden-preview {
+  height: 240px;
+  background: #fdfdfd;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.garden-preview img {
+  pointer-events: none;
+  user-select: none;
+}
+
+.flowers-container {
+  position: absolute;
+  bottom: 250px;
+  width: 100%;
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  .flower-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
